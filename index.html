@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conservació de l'Energia Mecànica | IES Algarb</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- KaTeX CSS i JS per a renderització matemàtica precisa -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+
+  <style>
+    :root {
+      --bg-color: #f4f7fb;
+      --surface-color: #ffffff;
+      --text-color: #1e293b;
+      --text-muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --secondary: #0f766e;
+      --accent: #f59e0b;
+      --border-color: #e2e8f0;
+      --solution-bg: #f0fdf4;
+      --solution-border: #86efac;
+      --diagram-bg: #f8fafc;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #0f172a;
+      --surface-color: #1e293b;
+      --text-color: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --secondary: #14b8a6;
+      --accent: #fbbf24;
+      --border-color: #334155;
+      --solution-bg: #064e3b33;
+      --solution-border: #059669;
+      --diagram-bg: #0f172a;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    header {
+      background-color: var(--surface-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 1.5rem;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .school-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+
+    .app-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .theme-btn {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-color);
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .intro-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .selector-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    select {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+      max-width: 100%;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 0.6rem 1.15rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: #ffffff;
+    }
+
+    .btn-secondary:hover {
+      opacity: 0.9;
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .problem-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--bg-color);
+      color: var(--primary);
+      border: 1px solid var(--border-color);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .problem-statement {
+      font-size: 1.05rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .data-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .diagram-box {
+      background-color: var(--diagram-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 240px;
+    }
+
+    .solution-box {
+      margin-top: 1.5rem;
+      padding: 1.25rem;
+      background-color: var(--solution-bg);
+      border: 1px solid var(--solution-border);
+      border-radius: 10px;
+      display: none;
+    }
+
+    .solution-box.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .solution-box h3 {
+      margin-bottom: 0.75rem;
+      color: var(--secondary);
+      font-size: 1.1rem;
+    }
+
+    .solution-step {
+      margin-bottom: 0.85rem;
+      font-size: 0.98rem;
+    }
+
+    .math-block {
+      margin: 0.6rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .result-highlight {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      background-color: var(--surface-color);
+      border-left: 4px solid var(--secondary);
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <div class="brand">
+        <span class="school-name">IES Algarb</span>
+        <span class="app-title">Caiguda lliure i llançament vertical (Energia mecànica)</span>
+      </div>
+      <button id="themeToggle" class="theme-btn" aria-label="Canvia el tema">
+        <span id="themeIcon">🌙</span> <span id="themeText">Mode fosc</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Secció de presentació i selector -->
+    <section class="card">
+      <p class="intro-text" id="introText"></p>
+      <div class="controls" style="margin-top: 1.25rem;">
+        <div class="selector-group">
+          <label for="exerciseType">Tipus d'exercici:</label>
+          <select id="exerciseType">
+            <option value="random">Aleatori (tots els tipus)</option>
+            <option value="freefall_ground">1. Caiguda lliure (velocitat final al terra)</option>
+            <option value="freefall_mid">2. Caiguda lliure (velocitat a una altura)</option>
+            <option value="up_maxh">3. Llançament vertical amunt (altura màxima)</option>
+            <option value="up_mid">4. Llançament vertical amunt (velocitat a una altura)</option>
+            <option value="down_ground">5. Llançament vertical avall (velocitat final)</option>
+            <option value="up_cliff">6. Llançament amunt des d'un edifici (velocitat al terra)</option>
+          </select>
+        </div>
+        <button id="newProblemBtn" class="btn btn-primary">Genera nou exercici</button>
+      </div>
+    </section>
+
+    <!-- Targeta principal de l'exercici -->
+    <section class="card">
+      <div class="problem-grid">
+        <div>
+          <span class="badge" id="problemBadge">Exercici</span>
+          <div class="problem-statement" id="problemStatement"></div>
+          <div class="data-note" id="dataNote"></div>
+          <button id="toggleSolutionBtn" class="btn btn-secondary">Veure solució detallada</button>
+        </div>
+        <div class="diagram-box" id="diagramBox" aria-label="Diagrama esquemàtic de la situació física"></div>
+      </div>
+
+      <!-- Solució detallada -->
+      <div class="solution-box" id="solutionBox">
+        <h3>Resolució detallada pas a pas</h3>
+        <div id="solutionContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    2n de Batxillerat · Ciències Generals · Física · IES Algarb
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. FUNCIONS D'ENVOLUPAMENT DE KaTeX (mInline i mBlock)
+    // =========================================================================
+    function mInline(latex) {
+      return katex.renderToString(latex, {
+        displayMode: false,
+        throwOnError: false
+      });
+    }
+
+    function mBlock(latex) {
+      return `<div class="math-block">${katex.renderToString(latex, {
+        displayMode: true,
+        throwOnError: false
+      })}</div>`;
+    }
+
+    // Format numèric en català (coma decimal)
+    function fmt(num, decimals = 2) {
+      return num.toFixed(decimals).replace('.', '{,}');
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    // Constant gravitatòria (2n de Batxillerat Ciències Generals)
+    const g = 9.8;
+
+    // =========================================================================
+    // 2. GESTIÓ DEL MODE CLAR / FOSC
+    // =========================================================================
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      if (theme === 'dark') {
+        themeIcon.textContent = '☀️';
+        themeText.textContent = 'Mode clar';
+      } else {
+        themeIcon.textContent = '🌙';
+        themeText.textContent = 'Mode fosc';
+      }
+    }
+
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    setTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    // =========================================================================
+    // 3. GENERACIÓ DE DIAGRAMES SVG DINÀMICS
+    // =========================================================================
+    function buildSVG({ hLabel, hMidLabel, v0Dir, v0Label, targetLabel, isCliff = false }) {
+      const strokeMain = 'currentColor';
+      const primary = 'var(--primary)';
+      const accent = 'var(--accent)';
+      const secondary = 'var(--secondary)';
+
+      // Coordenades base dins del viewBox 240x240
+      const groundY = 210;
+      const topY = 45;
+      const midY = 125;
+      const objX = isCliff ? 135 : 120;
+
+      let svg = `<svg viewBox="0 0 240 240" width="230" height="230" style="color: var(--text-color); font-family: system-ui, sans-serif;">
+        <defs>
+          <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="${primary}"/>
+          </marker>
+          <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="${secondary}"/>
+          </marker>
+        </defs>
+
+        <!-- Nivell de referència (terra) -->
+        <line x1="25" y1="${groundY}" x2="215" y2="${groundY}" stroke="${strokeMain}" stroke-width="2.5"/>
+        <text x="195" y="${groundY + 18}" font-size="11" fill="var(--text-muted)" text-anchor="end">h = 0 m</text>
+      `;
+
+      if (isCliff) {
+        svg += `<rect x="35" y="${topY + 35}" width="75" height="${groundY - (topY + 35)}" fill="var(--border-color)" opacity="0.7" stroke="${strokeMain}" stroke-width="1.5"/>`;
+      }
+
+      // Eix d'altura a l'esquerra
+      svg += `
+        <line x1="28" y1="${groundY}" x2="28" y2="${topY}" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <line x1="23" y1="${topY}" x2="33" y2="${topY}" stroke="var(--text-muted)" stroke-width="1.5"/>
+        <text x="36" y="${topY + 4}" font-size="11" font-weight="600" fill="${strokeMain}">${hLabel}</text>
+      `;
+
+      if (hMidLabel) {
+        svg += `
+          <line x1="23" y1="${midY}" x2="33" y2="${midY}" stroke="${secondary}" stroke-width="1.5"/>
+          <line x1="33" y1="${midY}" x2="${objX}" y2="${midY}" stroke="${secondary}" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="36" y="${midY - 5}" font-size="11" font-weight="600" fill="${secondary}">${hMidLabel}</text>
+          <circle cx="${objX}" cy="${midY}" r="7" fill="none" stroke="${secondary}" stroke-width="2" stroke-dasharray="2 2"/>
+        `;
+      }
+
+      // Línia vertical de trajectòria
+      const startY = v0Dir === 'up' && !isCliff ? groundY - 12 : (isCliff ? topY + 25 : topY);
+      const endY = v0Dir === 'up' && !isCliff ? topY : groundY - 10;
+
+      svg += `<line x1="${objX}" y1="${startY}" x2="${objX}" y2="${endY}" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+
+      // Si és llançament cap a dalt des d'un edifici, dibuixem arc de baixada lateral
+      if (isCliff) {
+        svg += `
+          <path d="M ${objX} ${startY} Q ${objX + 25} ${topY - 25} ${objX + 35} ${topY + 25} L ${objX + 35} ${groundY - 10}" fill="none" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="${objX}" cy="${startY}" r="9" fill="${accent}" stroke="${strokeMain}" stroke-width="1.5"/>
+          <line x1="${objX}" y1="${startY - 10}" x2="${objX}" y2="${startY - 40}" stroke="${primary}" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+          <text x="${objX - 10}" y="${startY - 22}" font-size="11" font-weight="700" fill="${primary}" text-anchor="end">${v0Label}</text>
+          <text x="${objX + 35}" y="${groundY - 18}" font-size="11" font-weight="700" fill="${secondary}" text-anchor="middle">${targetLabel}</text>
+        `;
+      } else {
+        // Esfera en la posició inicial
+        svg += `<circle cx="${objX}" cy="${startY}" r="9" fill="${accent}" stroke="${strokeMain}" stroke-width="1.5"/>`;
+
+        if (v0Dir === 'up') {
+          svg += `
+            <line x1="${objX}" y1="${startY - 11}" x2="${objX}" y2="${startY - 48}" stroke="${primary}" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+            <text x="${objX + 14}" y="${startY - 25}" font-size="11" font-weight="700" fill="${primary}">${v0Label}</text>
+            <text x="${objX + 14}" y="${topY + 4}" font-size="11" font-weight="700" fill="${secondary}">${targetLabel}</text>
+          `;
+        } else if (v0Dir === 'down') {
+          svg += `
+            <line x1="${objX}" y1="${startY + 11}" x2="${objX}" y2="${startY + 48}" stroke="${primary}" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+            <text x="${objX + 14}" y="${startY + 32}" font-size="11" font-weight="700" fill="${primary}">${v0Label}</text>
+            <text x="${objX + 14}" y="${groundY - 12}" font-size="11" font-weight="700" fill="${secondary}">${targetLabel}</text>
+          `;
+        } else {
+          // Caiguda lliure (v0 = 0)
+          svg += `
+            <text x="${objX + 14}" y="${startY + 4}" font-size="11" font-weight="700" fill="${primary}">v₀ = 0</text>
+            <text x="${objX + 14}" y="${groundY - 12}" font-size="11" font-weight="700" fill="${secondary}">${targetLabel}</text>
+          `;
+        }
+      }
+
+      svg += `</svg>`;
+      return svg;
+    }
+
+    // =========================================================================
+    // 4. GENERADORS D'EXERCICIS
+    // =========================================================================
+    function generateProblem(selectedType) {
+      const types = ['freefall_ground', 'freefall_mid', 'up_maxh', 'up_mid', 'down_ground', 'up_cliff'];
+      const type = selectedType === 'random' ? types[randInt(0, types.length - 1)] : selectedType;
+
+      let badge = '';
+      let statement = '';
+      let diagramSVG = '';
+      let steps = '';
+
+      if (type === 'freefall_ground') {
+        const h0 = randInt(8, 45);
+        const vf = Math.sqrt(2 * g * h0);
+        badge = 'Caiguda lliure · Velocitat final';
+        statement = `Deixam caure lliurement un objecte des d'una altura inicial ${mInline(`h_0 = ${h0}\\text{ m}`)} respecte de terra. Utilitza el principi de conservació de l'energia mecànica per calcular amb quina velocitat impactarà contra el terra.`;
+        diagramSVG = buildSVG({
+          hLabel: `h₀ = ${h0} m`,
+          v0Dir: 'none',
+          targetLabel: 'v = ?'
+        });
+        steps = `
+          <div class="solution-step">1. Establim el nivell de referència d'energia potencial gravitacional a terra (${mInline('h = 0\\text{ m}')}). Com que no hi ha fregament, l'energia mecànica es conserva entre la posició inicial (A) i el terra (B):</div>
+          ${mBlock('E_{m,A} = E_{m,B} \\implies E_{c,A} + E_{p,A} = E_{c,B} + E_{p,B}')}
+          <div class="solution-step">2. En la caiguda lliure la velocitat inicial és nul·la (${mInline('v_A = 0\\text{ m/s}')}) i a terra l'altura és zero (${mInline('h_B = 0\\text{ m}')}):</div>
+          ${mBlock('0 + m\\cdot g\\cdot h_0 = \\frac{1}{2}m\\cdot v_B^2 + 0')}
+          <div class="solution-step">3. Simplificam la massa ${mInline('m')} i aïllam la velocitat final ${mInline('v_B')}:</div>
+          ${mBlock(`v_B = \\sqrt{2\\cdot g\\cdot h_0} = \\sqrt{2\\cdot ${fmt(g,1)}\\cdot ${h0}} = \\sqrt{${fmt(2*g*h0,1)}} \\approx ${fmt(vf,2)}\\text{ m/s}`)}
+          <div class="result-highlight">Resultat: La velocitat d'impacte contra el terra és ${mInline(`v = ${fmt(vf,2)}\\text{ m/s}`)}.</div>
+        `;
+      }
+
+      else if (type === 'freefall_mid') {
+        const h0 = randInt(20, 50);
+        const h = randInt(4, h0 - 6);
+        const v = Math.sqrt(2 * g * (h0 - h));
+        badge = 'Caiguda lliure · Velocitat intermèdia';
+        statement = `Un cos es deixa caure des del repòs a una altura de ${mInline(`h_0 = ${h0}\\text{ m}`)}. Aplicant la conservació de l'energia mecànica, calcula la seva velocitat quan passa per una altura de ${mInline(`h = ${h}\\text{ m}`)} sobre el terra.`;
+        diagramSVG = buildSVG({
+          hLabel: `h₀ = ${h0} m`,
+          hMidLabel: `h = ${h} m`,
+          v0Dir: 'none',
+          targetLabel: 'v(h) = ?'
+        });
+        steps = `
+          <div class="solution-step">1. Igualam l'energia mecànica en el punt més alt (A) i en el punt intermedi (B) situat a ${mInline(`h_B = ${h}\\text{ m}`)}:</div>
+          ${mBlock('E_{c,A} + E_{p,A} = E_{c,B} + E_{p,B} \\implies 0 + m\\cdot g\\cdot h_0 = \\frac{1}{2}m\\cdot v_B^2 + m\\cdot g\\cdot h_B')}
+          <div class="solution-step">2. Simplificam la massa ${mInline('m')} i aïllam ${mInline('v_B')}:</div>
+          ${mBlock('g\\cdot (h_0 - h_B) = \\frac{1}{2}v_B^2 \\implies v_B = \\sqrt{2\\cdot g\\cdot (h_0 - h_B)}')}
+          <div class="solution-step">3. Substituïm les dades numèriques:</div>
+          ${mBlock(`v_B = \\sqrt{2\\cdot ${fmt(g,1)}\\cdot (${h0} - ${h})} = \\sqrt{${fmt(2*g*(h0-h),1)}} \\approx ${fmt(v,2)}\\text{ m/s}`)}
+          <div class="result-highlight">Resultat: Quan el cos és a ${mInline(`${h}\\text{ m}`)}, duu una velocitat de ${mInline(`v = ${fmt(v,2)}\\text{ m/s}`)}.</div>
+        `;
+      }
+
+      else if (type === 'up_maxh') {
+        const v0 = randInt(8, 30);
+        const hMax = (v0 * v0) / (2 * g);
+        badge = 'Llançament vertical amunt · Altura màxima';
+        statement = `Llançam verticalment cap a dalt una pilota des del terra amb una velocitat inicial ${mInline(`v_0 = ${v0}\\text{ m/s}`)}. Troba l'altura màxima a què arriba utilitzant la conservació de l'energia mecànica.`;
+        diagramSVG = buildSVG({
+          hLabel: 'h_màx = ?',
+          v0Dir: 'up',
+          v0Label: `v₀ = ${v0} m/s`,
+          targetLabel: 'v = 0'
+        });
+        steps = `
+          <div class="solution-step">1. Prenem com a punt A el terra (${mInline('h_A = 0\\text{ m}')}) i com a punt B l'altura màxima, on el cos s'atura momentàniament (${mInline('v_B = 0\\text{ m/s}')}):</div>
+          ${mBlock('E_{m,A} = E_{m,B} \\implies \\frac{1}{2}m\\cdot v_0^2 + 0 = 0 + m\\cdot g\\cdot h_{\\text{màx}}')}
+          <div class="solution-step">2. Simplificam la massa ${mInline('m')} i aïllam ${mInline('h_{\\text{màx}}')}:</div>
+          ${mBlock(`h_{\\text{màx}} = \\frac{v_0^2}{2\\cdot g} = \\frac{${v0}^2}{2\\cdot ${fmt(g,1)}} = \\frac{${v0*v0}}{${fmt(2*g,1)}} \\approx ${fmt(hMax,2)}\\text{ m}`)}
+          <div class="result-highlight">Resultat: L'altura màxima assolida és ${mInline(`h_{\\text{màx}} = ${fmt(hMax,2)}\\text{ m}`)}.</div>
+        `;
+      }
+
+      else if (type === 'up_mid') {
+        const v0 = randInt(16, 32);
+        const hMax = (v0 * v0) / (2 * g);
+        const h = randInt(3, Math.floor(hMax * 0.7));
+        const v = Math.sqrt(v0 * v0 - 2 * g * h);
+        badge = 'Llançament vertical amunt · Velocitat a una altura';
+        statement = `Es llança un projectil verticalment cap a dalt des de terra amb una velocitat inicial ${mInline(`v_0 = ${v0}\\text{ m/s}`)}. Calcula quina velocitat té quan es troba a una altura de ${mInline(`h = ${h}\\text{ m}`)}.`;
+        diagramSVG = buildSVG({
+          hLabel: 'h_màx',
+          hMidLabel: `h = ${h} m`,
+          v0Dir: 'up',
+          v0Label: `v₀ = ${v0} m/s`,
+          targetLabel: 'v = ?'
+        });
+        steps = `
+          <div class="solution-step">1. Aplicam la conservació de l'energia mecànica entre el punt de llançament (A) i el punt a altura ${mInline(`h_B = ${h}\\text{ m}`)} (B):</div>
+          ${mBlock('\\frac{1}{2}m\\cdot v_0^2 + 0 = \\frac{1}{2}m\\cdot v_B^2 + m\\cdot g\\cdot h_B')}
+          <div class="solution-step">2. Simplificam la massa ${mInline('m')} i aïllam la velocitat ${mInline('v_B')}:</div>
+          ${mBlock('v_B = \\sqrt{v_0^2 - 2\\cdot g\\cdot h_B}')}
+          <div class="solution-step">3. Substituïm els valors:</div>
+          ${mBlock(`v_B = \\sqrt{${v0}^2 - 2\\cdot ${fmt(g,1)}\\cdot ${h}} = \\sqrt{${v0*v0} - ${fmt(2*g*h,1)}} = \\sqrt{${fmt(v0*v0 - 2*g*h,1)}} \\approx ${fmt(v,2)}\\text{ m/s}`)}
+          <div class="result-highlight">Resultat: A una altura de ${mInline(`${h}\\text{ m}`)}, la velocitat és ${mInline(`v = ${fmt(v,2)}\\text{ m/s}`)} (tant de pujada com de baixada, en valor absolut).</div>
+        `;
+      }
+
+      else if (type === 'down_ground') {
+        const h0 = randInt(10, 40);
+        const v0 = randInt(4, 15);
+        const vf = Math.sqrt(v0 * v0 + 2 * g * h0);
+        badge = 'Llançament vertical avall · Velocitat final';
+        statement = `Des d'una plataforma situada a ${mInline(`h_0 = ${h0}\\text{ m}`)} d'altura, llançam un cos verticalment cap a baix amb una velocitat inicial ${mInline(`v_0 = ${v0}\\text{ m/s}`)}. Calcula amb quina velocitat arribarà a terra.`;
+        diagramSVG = buildSVG({
+          hLabel: `h₀ = ${h0} m`,
+          v0Dir: 'down',
+          v0Label: `v₀ = ${v0} m/s`,
+          targetLabel: 'v = ?'
+        });
+        steps = `
+          <div class="solution-step">1. Igualam l'energia mecànica en el punt inicial A (altura ${mInline(`h_0`)} i velocitat ${mInline(`v_0`)}) i en arribar a terra B (${mInline('h_B = 0\\text{ m}')}):</div>
+          ${mBlock('\\frac{1}{2}m\\cdot v_0^2 + m\\cdot g\\cdot h_0 = \\frac{1}{2}m\\cdot v_B^2 + 0')}
+          <div class="solution-step">2. Simplificam la massa ${mInline('m')} i multiplicam tota l'equació per 2:</div>
+          ${mBlock('v_B^2 = v_0^2 + 2\\cdot g\\cdot h_0 \\implies v_B = \\sqrt{v_0^2 + 2\\cdot g\\cdot h_0}')}
+          <div class="solution-step">3. Substituïm les dades:</div>
+          ${mBlock(`v_B = \\sqrt{${v0}^2 + 2\\cdot ${fmt(g,1)}\\cdot ${h0}} = \\sqrt{${v0*v0} + ${fmt(2*g*h0,1)}} \\approx ${fmt(vf,2)}\\text{ m/s}`)}
+          <div class="result-highlight">Resultat: L'objecte arriba a terra amb una velocitat de ${mInline(`v = ${fmt(vf,2)}\\text{ m/s}`)}.</div>
+        `;
+      }
+
+      else if (type === 'up_cliff') {
+        const h0 = randInt(12, 35);
+        const v0 = randInt(5, 18);
+        const vf = Math.sqrt(v0 * v0 + 2 * g * h0);
+        badge = 'Llançament amunt des d\'un edifici · Velocitat al terra';
+        statement = `Des del terrat d'un edifici de ${mInline(`h_0 = ${h0}\\text{ m}`)} d'altura, llançam verticalment cap a dalt una pedra amb una velocitat inicial ${mInline(`v_0 = ${v0}\\text{ m/s}`)}. Utilitzant directament la conservació de l'energia mecànica, calcula la seva velocitat en impactar contra el terra.`;
+        diagramSVG = buildSVG({
+          hLabel: `h₀ = ${h0} m`,
+          v0Dir: 'up',
+          v0Label: `v₀ = ${v0} m/s`,
+          targetLabel: 'v = ?',
+          isCliff: true
+        });
+        steps = `
+          <div class="solution-step">1. El gran avantatge de l'energia mecànica és que no cal dividir el moviment en pujada i baixada. Igualam directament l'energia del terrat (A) amb la del terra (B):</div>
+          ${mBlock('\\frac{1}{2}m\\cdot v_0^2 + m\\cdot g\\cdot h_0 = \\frac{1}{2}m\\cdot v_B^2 + 0')}
+          <div class="solution-step">2. Simplificam la massa ${mInline('m')} i aïllam ${mInline('v_B')}:</div>
+          ${mBlock('v_B = \\sqrt{v_0^2 + 2\\cdot g\\cdot h_0}')}
+          <div class="solution-step">3. Substituïm les dades (fixa't que obtenim la mateixa velocitat d'impacte que si l'haguéssim llançat cap a baix amb la mateixa rapidesa inicial!):</div>
+          ${mBlock(`v_B = \\sqrt{${v0}^2 + 2\\cdot ${fmt(g,1)}\\cdot ${h0}} = \\sqrt{${v0*v0 + 2*g*h0}} \\approx ${fmt(vf,2)}\\text{ m/s}`)}
+          <div class="result-highlight">Resultat: La pedra arriba a terra amb una velocitat de ${mInline(`v = ${fmt(vf,2)}\\text{ m/s}`)}.</div>
+        `;
+      }
+
+      document.getElementById('problemBadge').textContent = badge;
+      document.getElementById('problemStatement').innerHTML = statement;
+      document.getElementById('dataNote').innerHTML = `Suposam fregament amb l'aire menyspreable i prenem ${mInline('g = 9{,}8\\text{ m/s}^2')}.`;
+      document.getElementById('diagramBox').innerHTML = diagramSVG;
+      document.getElementById('solutionContent').innerHTML = steps;
+
+      // Amagam la solució en generar un nou exercici
+      const solBox = document.getElementById('solutionBox');
+      solBox.classList.remove('visible');
+      document.getElementById('toggleSolutionBtn').textContent = 'Veure solució detallada';
+    }
+
+    // =========================================================================
+    // 5. INICIALITZACIÓ QUAN KaTeX ESTÀ LLEST
+    // =========================================================================
+    window.addEventListener('load', () => {
+      document.getElementById('introText').innerHTML = `
+        En aquesta aplicació practicaràs problemes de <strong>caiguda lliure i llançament vertical</strong> aplicant el principi de conservació de l'energia mecànica: ${mInline('E_m = E_c + E_p = \\text{constant}')}, on ${mInline('E_c = \\frac{1}{2}mv^2')} i ${mInline('E_p = mgh')}. Resol l'exercici en paper i prem el botó per comprovar el plantejament complet.
+      `;
+
+      const exerciseSelect = document.getElementById('exerciseType');
+      const newProblemBtn = document.getElementById('newProblemBtn');
+      const toggleSolutionBtn = document.getElementById('toggleSolutionBtn');
+      const solutionBox = document.getElementById('solutionBox');
+
+      newProblemBtn.addEventListener('click', () => generateProblem(exerciseSelect.value));
+      exerciseSelect.addEventListener('change', () => generateProblem(exerciseSelect.value));
+
+      toggleSolutionBtn.addEventListener('click', () => {
+        const isVisible = solutionBox.classList.toggle('visible');
+        toggleSolutionBtn.textContent = isVisible ? 'Amaga la solució' : 'Veure solució detallada';
+      });
+
+      // Primer exercici automàtic
+      generateProblem('random');
+    });
+  </script>
+</body>
+</html>
